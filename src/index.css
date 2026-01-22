@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-void-black text-white overflow-x-hidden;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+}
+
+.glass-panel {
+  @apply backdrop-blur-xl bg-white/5 border border-white/10 shadow-lg;
+}
+
+.neon-text {
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.5), 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.5), 0 0 20px rgba(6, 182, 212, 0.3);
+}
+
+.neon-glow {
+  filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.5)) drop-shadow(0 0 10px rgba(6, 182, 212, 0.3));
+}
+
+.clip-path-slant {
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+}
+
+.cyber-border {
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+}
+
+/* Custom Scrollbar for Registration Modal */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 16px; /* Thicker for mobile */
+}
+
+@media (min-width: 640px) {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 14px;
+  }
+}
+
+@media (min-width: 768px) {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 12px;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 15, 15, 0.8);
+  border-radius: 12px;
+  margin: 8px 0;
+  border: 1px solid rgba(168, 85, 247, 0.1);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a855f7 0%, #06b6d4 100%);
+  border-radius: 12px;
+  border: 3px solid rgba(15, 15, 15, 0.8);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.1);
+  min-height: 50px; /* Easier to grab on mobile */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #9333ea 0%, #0891b2 100%);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.9), 0 0 30px rgba(6, 182, 212, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.2);
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #7c3aed 0%, #0e7490 100%);
+  box-shadow: 0 0 25px rgba(168, 85, 247, 1), 0 0 35px rgba(6, 182, 212, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* Firefox Custom Scrollbar */
+.custom-scrollbar {
+  scrollbar-width: auto;
+  scrollbar-color: #a855f7 rgba(15, 15, 15, 0.8);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #06b6d4, #a855f7);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #0891b2, #9333ea);
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #a855f7 #000000;
+}
+
+/* Performance Optimizations */
+.animate-fade-in-up,
+.event-card,
+.organizer-card,
+.college-info-card,
+.dept-info-card {
+  will-change: transform, opacity;
+}
+
+/* Smooth Transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced Selection */
+::selection {
+  background-color: rgba(168, 85, 247, 0.3);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: rgba(168, 85, 247, 0.3);
+  color: #ffffff;
+}
+
+/* Mobile Modal Scrolling Fix */
+@media (max-width: 768px) {
+  /* Ensure proper scrolling on mobile */
+  .mobile-modal-fix {
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile browsers */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    /* Disable custom cursor on mobile */
+    cursor: auto !important;
+  }
+  
+  /* Enhanced touch scrolling */
+  .touch-scroll {
+    -webkit-overflow-scrolling: touch;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    will-change: scroll-position;
+    touch-action: pan-y;
+    /* Ensure cursor is visible */
+    cursor: auto !important;
+  }
+  
+  /* Fix for mobile viewport issues */
+  .mobile-modal-content {
+    min-height: 100%;
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+    /* Disable any cursor interference */
+    cursor: auto !important;
+  }
+  
+  /* Ensure form elements are scrollable */
+  .mobile-modal-fix form {
+    touch-action: pan-y;
+    cursor: auto !important;
+  }
+  
+  /* Fix iOS Safari scrolling issues */
+  .mobile-modal-fix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+  
+  /* Disable custom cursor completely in modals on mobile */
+  .mobile-modal-fix * {
+    cursor: auto !important;
+  }
+  
+  /* Override any pointer-events that might interfere */
+  .mobile-modal-fix input,
+  .mobile-modal-fix textarea,
+  .mobile-modal-fix button,
+  .mobile-modal-fix select {
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    cursor: auto !important;
+  }
+}
+
+/* Custom scrollbar for modal */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

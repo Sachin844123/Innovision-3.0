@@ -213,6 +213,15 @@
     touch-action: manipulation !important;
     cursor: auto !important;
   }
+  
+  /* Ensure modal content is scrollable on mobile */
+  .modal-scrollable-content {
+    overflow-y: scroll !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    overscroll-behavior: contain !important;
+    height: 100% !important;
+  }
 }
 
 /* Custom scrollbar for modal */

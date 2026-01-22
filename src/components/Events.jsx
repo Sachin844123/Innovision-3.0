@@ -1,9 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Calendar, MapPin, Users, Trophy, FileText } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import RegistrationModal from './RegistrationModal';
 import RulesModal from './RulesModal';
 import { useScrollHover } from '../hooks/useScrollHover';
 
@@ -274,8 +274,8 @@ const EventModal = ({ event, onClose, onRegister, onViewRules }) => {
 };
 
 const Events = () => {
+    const navigate = useNavigate();
     const [selectedEvent, setSelectedEvent] = useState(null);
-    const [registeringEvent, setRegisteringEvent] = useState(null);
     const [rulesEventId, setRulesEventId] = useState(null);
     const containerRef = useRef(null);
 
@@ -379,26 +379,14 @@ const Events = () => {
                         }}
                         onRegister={(event) => {
                             setSelectedEvent(null);
-                            setRegisteringEvent(event);
+                            navigate('/register', { state: { event } });
                         }}
                         onViewRules={(eventId) => {
                             setRulesEventId(eventId);
                         }}
                     />
                 )}
-                {registeringEvent && (
-                    <RegistrationModal
-                        event={registeringEvent}
-                        onClose={() => {
-                            // Scroll to events section when closing
-                            const eventsSection = document.getElementById('events');
-                            if (eventsSection) {
-                                eventsSection.scrollIntoView({ behavior: 'smooth' });
-                            }
-                            setRegisteringEvent(null);
-                        }}
-                    />
-                )}
+
                 {rulesEventId && (
                     <RulesModal
                         eventId={rulesEventId}

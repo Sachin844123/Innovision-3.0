@@ -397,14 +397,17 @@ const RegistrationPage = () => {
                                         <img 
                                             src="/images/payment-qr.jpg" 
                                             alt="Payment QR Code" 
-                                            className="w-48 h-48 mx-auto rounded-lg border border-white/20"
+                                            className="w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 mx-auto rounded-lg border border-white/20"
                                         />
-                                        <p className="text-sm text-gray-300 mt-2">
+                                        <p className="text-sm text-gray-300 mt-3">
                                             Scan QR code to pay ₹{isBGMI ? '100' : '80'}
                                         </p>
-                                        <p className="text-xs text-gray-400">
-                                            UPI ID: 8591606613@fam
-                                        </p>
+                                        <div className="bg-black/30 rounded-lg p-3 mt-3 border border-white/10 max-w-xs mx-auto">
+                                            <p className="text-xs text-gray-400 mb-1">UPI ID:</p>
+                                            <p className="text-sm text-white font-mono font-bold">
+                                                8591606613@fam
+                                            </p>
+                                        </div>
                                     </div>
 
                                     {/* Transaction ID */}

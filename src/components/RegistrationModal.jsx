@@ -517,14 +517,17 @@ const RegistrationModal = ({ event, onClose }) => {
                                                 <img 
                                                     src="/images/payment-qr.jpg" 
                                                     alt="Payment QR Code" 
-                                                    className="w-32 h-32 sm:w-40 sm:h-40 mx-auto rounded-lg border border-white/20"
+                                                    className="w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 mx-auto rounded-lg border border-white/20"
                                                 />
-                                                <p className="text-[9px] sm:text-[10px] text-gray-300 mt-1">
+                                                <p className="text-[10px] sm:text-xs text-gray-300 mt-2">
                                                     Scan QR code to pay ₹{isBGMI ? '100' : '80'}
                                                 </p>
-                                                <p className="text-[8px] sm:text-[9px] text-gray-400">
-                                                    UPI ID: 8591606613@fam
-                                                </p>
+                                                <div className="bg-black/30 rounded-md p-2 mt-2 border border-white/10">
+                                                    <p className="text-[9px] sm:text-[10px] text-gray-400 mb-1">UPI ID:</p>
+                                                    <p className="text-[10px] sm:text-xs text-white font-mono font-bold">
+                                                        8591606613@fam
+                                                    </p>
+                                                </div>
                                             </div>
 
                                             {/* Transaction ID */}

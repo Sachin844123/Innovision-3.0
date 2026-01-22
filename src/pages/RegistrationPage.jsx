@@ -38,10 +38,12 @@ const RegistrationPage = () => {
         player3_college: '',
         player4_name: '',
         player4_roll_no: '',
-        player4_college: ''
+        player4_college: '',
+        transaction_id: ''
     });
     const [files, setFiles] = useState({
-        college_id: null
+        college_id: null,
+        payment_screenshot: null
     });
     const [loading, setLoading] = useState(false);
     const [status, setStatus] = useState(null);
@@ -61,9 +63,17 @@ const RegistrationPage = () => {
     const handleFileChange = (e, fieldName) => {
         const file = e.target.files[0];
         if (file) {
-            if (file.type !== 'application/pdf') {
-                alert('Please upload only PDF files for college ID verification.');
-                return;
+            if (fieldName === 'college_id') {
+                if (file.type !== 'application/pdf') {
+                    alert('Please upload only PDF files for college ID verification.');
+                    return;
+                }
+            } else if (fieldName === 'payment_screenshot') {
+                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Please upload only JPG, PNG, or PDF files for payment screenshot.');
+                    return;
+                }
             }
 
             if (file.size > 5 * 1024 * 1024) {
@@ -75,7 +85,7 @@ const RegistrationPage = () => {
         }
     };
 
-    const uploadFile = async (file, fileName) => {
+    const uploadFile = async (file, fileName, bucketName = 'college-ids') => {
         if (!file) return null;
 
         try {
@@ -83,7 +93,7 @@ const RegistrationPage = () => {
             const filePath = `${Date.now()}-${fileName}.${fileExt}`;
 
             const { data, error } = await supabase.storage
-                .from('college-ids')
+                .from(bucketName)
                 .upload(filePath, file);
 
             if (error) throw error;
@@ -112,11 +122,15 @@ const RegistrationPage = () => {
                 throw new Error("Event not found in database. Please contact admin.");
             }
 
-            setMessage('Uploading college ID documents...');
+            setMessage('Uploading documents...');
             const uploadedFiles = {};
 
             if (files.college_id) {
-                uploadedFiles.college_id_url = await uploadFile(files.college_id, `team-${formData.email}`);
+                uploadedFiles.college_id_url = await uploadFile(files.college_id, `team-${formData.email}`, 'college-ids');
+            }
+
+            if (files.payment_screenshot && (isBGMI || isFreeFire)) {
+                uploadedFiles.payment_screenshot_url = await uploadFile(files.payment_screenshot, `payment-${formData.email}`, 'payment-screenshots');
             }
 
             setMessage('Saving registration...');
@@ -130,6 +144,17 @@ const RegistrationPage = () => {
                 event_id: eventData.id,
                 ...uploadedFiles
             };
+
+            // Add payment fields for BGMI/Free Fire
+            if (isBGMI) {
+                payload.entry_fee = 100;
+                payload.transaction_id = formData.transaction_id;
+                payload.payment_status = 'pending';
+            } else if (isFreeFire) {
+                payload.entry_fee = 80;
+                payload.transaction_id = formData.transaction_id;
+                payload.payment_status = 'pending';
+            }
 
             if (isTeamEvent) {
                 payload.team_name = formData.team_name;
@@ -163,9 +188,9 @@ const RegistrationPage = () => {
                 name: '', email: '', phone: '', class: '', college: '', roll_no: '',
                 team_name: '', player2_name: '', player2_roll_no: '', player2_college: '',
                 player3_name: '', player3_roll_no: '', player3_college: '',
-                player4_name: '', player4_roll_no: '', player4_college: ''
+                player4_name: '', player4_roll_no: '', player4_college: '', transaction_id: ''
             });
-            setFiles({ college_id: null });
+            setFiles({ college_id: null, payment_screenshot: null });
 
         } catch (error) {
             console.error(error);
@@ -356,6 +381,80 @@ const RegistrationPage = () => {
                                     </p>
                                 )}
                             </div>
+
+                            {/* Payment Section for BGMI and Free Fire */}
+                            {(isBGMI || isFreeFire) && (
+                                <div className="space-y-4 p-4 bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border border-yellow-500/20 rounded-lg">
+                                    <div className="flex items-center gap-3 mb-4">
+                                        <span className="text-sm font-bold text-yellow-400">💰 ENTRY FEE REQUIRED</span>
+                                        <span className="text-lg font-bold text-white">
+                                            ₹{isBGMI ? '100' : '80'}
+                                        </span>
+                                    </div>
+                                    
+                                    {/* QR Code */}
+                                    <div className="text-center mb-4">
+                                        <img 
+                                            src="/images/payment-qr.jpg" 
+                                            alt="Payment QR Code" 
+                                            className="w-48 h-48 mx-auto rounded-lg border border-white/20"
+                                        />
+                                        <p className="text-sm text-gray-300 mt-2">
+                                            Scan QR code to pay ₹{isBGMI ? '100' : '80'}
+                                        </p>
+                                        <p className="text-xs text-gray-400">
+                                            UPI ID: 8591606613@fam
+                                        </p>
+                                    </div>
+
+                                    {/* Transaction ID */}
+                                    <div>
+                                        <label className="block text-sm text-gray-300 mb-2">
+                                            Transaction ID *
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="transaction_id"
+                                            required
+                                            value={formData.transaction_id}
+                                            onChange={handleChange}
+                                            className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-neon-purple focus:outline-none focus:ring-2 focus:ring-neon-purple/50 transition-all"
+                                            placeholder="Enter UPI Transaction ID"
+                                        />
+                                    </div>
+
+                                    {/* Payment Screenshot */}
+                                    <div>
+                                        <label className="block text-sm text-gray-300 mb-2">
+                                            Payment Screenshot *
+                                        </label>
+                                        <input
+                                            type="file"
+                                            accept=".jpg,.jpeg,.png,.pdf"
+                                            onChange={(e) => handleFileChange(e, 'payment_screenshot')}
+                                            className="hidden"
+                                            id="payment_screenshot_upload"
+                                            required
+                                        />
+                                        <label
+                                            htmlFor="payment_screenshot_upload"
+                                            className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-3 text-white hover:border-neon-purple transition-all cursor-pointer flex items-center gap-3"
+                                        >
+                                            <Upload size={20} />
+                                            {files.payment_screenshot ? (
+                                                <span className="text-green-400">{files.payment_screenshot.name}</span>
+                                            ) : (
+                                                <span className="text-gray-400">
+                                                    Upload Payment Screenshot (JPG, PNG, PDF - max 5MB)
+                                                </span>
+                                            )}
+                                        </label>
+                                        <p className="text-xs text-gray-400 mt-2">
+                                            📱 Screenshot of successful payment from your UPI app
+                                        </p>
+                                    </div>
+                                </div>
+                            )}
                         </div>
 
                         {/* Team Members */}
